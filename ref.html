@@ -8,7 +8,8 @@
 <!-- 강의용 단독 화면입니다 (climate.html 과 같은 방식).
      · 상단 메뉴(SITE.nav)·sitemap.xml 에 넣지 않습니다. robots.txt 에도 한 줄 적어 두었습니다.
      · 레퍼런스 본체는 Claude 아티팩트(링크 공유)에 있고, 이 화면은 그리로 가는 입구입니다.
-       아티팩트 주소가 바뀌면 아래 id="ref-go" 링크의 href 한 곳만 고치면 됩니다. -->
+       링크는 비밀번호로 암호화되어 data/ref-lock.json 에 들어 있습니다.
+       비밀번호나 링크를 바꾸려면 tools/ref-lock.html 에서 새 파일을 만들어 덮어쓰면 됩니다. -->
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,6 +28,11 @@
   .ref-go{align-self:flex-start;font-family:"Wanted Sans Variable",sans-serif;font-weight:600;font-size:15px;
           text-decoration:none;background:#CCFF00;color:var(--blue);padding:6px 12px}
   .ref-go:hover{background:var(--blue);color:var(--paper)}
+  .ref-form{display:flex;gap:8px;margin:0 0 14px}
+  .ref-form input{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--blue);background:transparent;color:var(--blue);width:220px}
+  .ref-form button{font-family:"Wanted Sans Variable",sans-serif;font-weight:600;font-size:15px;border:0;background:var(--blue);color:var(--paper);padding:6px 14px;cursor:pointer}
+  .ref-go[hidden]{display:none}
+  .ref-msg{font-size:13px;min-height:1.4em}
   .ref-meta{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.7;margin-top:24px}
 </style>
 </head>
@@ -40,8 +46,31 @@
   <h1>예술·과학·기술 공연 레퍼런스</h1>
   <p>예술과 과학, 기술이 만나는 공연·설치·퍼포먼스 레퍼런스 모음입니다.
      작품별 설명과 영상, 이미지, 공식 링크, 그리고 무용×기술 창작랩 아카이브를 담고 있습니다.</p>
-  <a class="ref-go" id="ref-go" href="https://claude.ai/artifact/MD4Wrys9WavqqkWXZmVkTP" target="_blank" rel="noopener">레퍼런스 열기 ↗</a>
+  <form id="ref-form" class="ref-form" autocomplete="off">
+    <label for="ref-pw" class="sr-only">비밀번호</label>
+    <input id="ref-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button type="submit">열기</button>
+  </form>
+  <a class="ref-go" id="ref-go" href="#" target="_blank" rel="noopener" hidden>레퍼런스 열기 ↗</a>
+  <div class="ref-msg" id="ref-msg" aria-live="polite"></div>
   <div class="ref-meta">계속 업데이트됩니다</div>
 </main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id),dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  let lock=null;
+  fetch("data/ref-lock.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{lock=j;if(!j)$("ref-msg").textContent="아직 잠금이 설정되지 않았어요."}).catch(()=>{});
+  $("ref-form").onsubmit=async e=>{
+    e.preventDefault();const pw=$("ref-pw").value;if(!lock||!pw)return;
+    try{
+      const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+      const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:dec(lock.salt),iterations:lock.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+      const url=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:dec(lock.iv)},key,dec(lock.ct)));
+      if(!/^https:\/\//.test(url))throw 0;
+      $("ref-go").href=url;$("ref-go").hidden=false;$("ref-form").hidden=true;$("ref-msg").textContent="";
+    }catch(_){ $("ref-msg").textContent="비밀번호가 맞지 않아요."; }
+  };
+})();
+</script>
 </body>
 </html>

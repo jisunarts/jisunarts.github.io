@@ -79,6 +79,11 @@ const TAG_LINKS = {
     url: "climate.html",
     label: { ko: "기후 작업 6년, 한 장으로 보기 →",
              en: "Six Years of Climate Work, at a Glance →" }
+  },
+  "tech-society": {
+    url: "ref.html",
+    label: { ko: "예술·과학·기술 공연 레퍼런스 →",
+             en: "Art · Science · Technology Performance References →" }
   }
 };
 
