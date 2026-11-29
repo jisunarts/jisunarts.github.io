@@ -1,76 +1,405 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>예술·과학·기술 공연 레퍼런스 — 박지선 Park Jisun</title>
-
-<!-- 강의용 단독 화면입니다 (climate.html 과 같은 방식).
-     · 상단 메뉴(SITE.nav)·sitemap.xml 에 넣지 않습니다. robots.txt 에도 한 줄 적어 두었습니다.
-     · 레퍼런스 본체는 Claude 아티팩트(링크 공유)에 있고, 이 화면은 그리로 가는 입구입니다.
-       링크는 비밀번호로 암호화되어 data/ref-lock.json 에 들어 있습니다.
-       비밀번호나 링크를 바꾸려면 tools/ref-lock.html 에서 새 파일을 만들어 덮어쓰면 됩니다. -->
 <meta name="robots" content="noindex, nofollow">
-
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
-<link rel="stylesheet" href="css/style.css?v=20260918b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  .ref-main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-            padding:12vh clamp(20px,5vw,64px);max-width:760px}
-  .ref-main h1{font-family:"Wanted Sans Variable",sans-serif;font-weight:600;font-size:15px;margin:0 0 18px}
-  .ref-main p{font-size:15px;line-height:1.7;margin:0 0 28px}
-  .ref-go{align-self:flex-start;font-family:"Wanted Sans Variable",sans-serif;font-weight:600;font-size:15px;
-          text-decoration:none;background:#CCFF00;color:var(--blue);padding:6px 12px}
-  .ref-go:hover{background:var(--blue);color:var(--paper)}
-  .ref-form{display:flex;gap:8px;margin:0 0 14px}
-  .ref-form input{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--blue);background:transparent;color:var(--blue);width:220px}
-  .ref-form button{font-family:"Wanted Sans Variable",sans-serif;font-weight:600;font-size:15px;border:0;background:var(--blue);color:var(--paper);padding:6px 14px;cursor:pointer}
-  .ref-go[hidden]{display:none}
-  .ref-msg{font-size:13px;min-height:1.4em}
-  .ref-meta{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.7;margin-top:24px}
-</style>
-</head>
-<body data-page="ref">
+/* VOICE: a curator's working archive — calm, exact, ready to project in a dark lecture hall
+   IDEA: a black-box theatre lighting board: each work is lit by the gel of its relation to technology
+   PICTURE: the relation spectrum band (counts as lit segments) + the lit card wall below it
+   COLOUR+TYPE: stage black / paper white; gels amber(드러내기) red(부딪히기) teal(머무르기) steel(확장·실험); Noto Serif KR titles, IBM Plex Sans KR text
+   LAYOUT: spectrum band, filter row, set bar, card grid; detail drawer; full-screen present mode */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0e0e0f);--panel:light-dark(#ffffff,#18181a);--ink:light-dark(#151515,#ecebe6);--mute:light-dark(#5d5d5a,#9c9b95);--line:light-dark(#dcdad3,#2b2b2e);
+--r1:#e9a23b;--r2:#d8483b;--r3:#2f9e93;--r4:#8c99a6;--hi:light-dark(#151515,#ecebe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.25;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--r1);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(22px,2.4vw,30px)}
+.lede{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.spec{display:flex;height:92px;border-radius:6px;overflow:hidden;gap:2px}
+.seg{flex:var(--n) 1 0;min-width:74px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;border:0;text-align:left;color:#111;background:var(--c);position:relative;transition:filter .2s}
+.seg b{font-size:clamp(22px,3vw,34px);line-height:1;font-weight:600}.seg span{font-size:14px;font-weight:500}
+.seg[aria-pressed=false].dim{filter:grayscale(.85) brightness(.55)}
+.seg small{position:absolute;top:8px;left:12px;font-size:13px;opacity:.8;max-width:90%}
+@media(max-width:600px){.seg small{display:none}.spec{height:76px}.seg{padding:8px}.seg span{font-size:13px;white-space:nowrap}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.search{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+select.f{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);max-width:100%}
+.tog{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.tog[aria-pressed=true]{background:var(--hi);color:var(--bg);border-color:var(--hi)}
+.setbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.setbar .grow{flex:1}
+.btn{min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}
+.btn.pri{background:var(--hi);color:var(--bg);border-color:var(--hi);font-weight:600}
+.count{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0}
+.thumb{aspect-ratio:16/10;background:#000;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px 14px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,color-mix(in srgb,var(--c) 70%,#fff) 100%);color:#141414;font-size:17px;font-weight:600;line-height:1.25;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,#0000000d 22px 23px)}
+.ph small{font-size:12.5px;font-weight:500;opacity:.75;position:relative}.ph b{position:relative;font-weight:600}
+.gel{position:absolute;top:10px;left:10px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--c);color:#111}
+.vid{position:absolute;top:10px;right:10px;font-size:13px;padding:2px 8px;border-radius:99px;background:#000b;color:#fff}
+.cb{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.cb h3{font-size:15px}.meta{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tag{font-size:13px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.tag.warn{border-color:var(--r1);color:var(--r1)}.tag.eco{border-color:var(--r3);color:var(--r3)}
+.pick{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#0008;color:#fff;display:none;font-weight:700}
+.picking .pick{display:block}.card.in .pick{background:var(--r1);border-color:var(--r1);color:#111}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:10px;width:min(880px,94vw);max-height:92vh}
+dialog::backdrop{background:#000b}
+.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:720px){.dlg{grid-template-columns:1fr}}
+.dimg{background:#000;min-height:240px;position:relative}.dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dtx{padding:20px 22px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:92vh}
+.dtx h2{font-size:21px}
+.links{display:flex;flex-direction:column;gap:6px}.links a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-word}
+.vlist{display:flex;flex-wrap:wrap;gap:6px}.vlist a{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px;border-radius:6px;background:var(--hi);color:var(--bg);text-decoration:none;font-weight:500}
+.note{border-left:0;background:color-mix(in srgb,var(--r1) 14%,transparent);padding:8px 10px;border-radius:6px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;z-index:2}
+form.ed{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form.ed label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+form.ed .full{grid-column:1/-1}
+form.ed input,form.ed select,form.ed textarea{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){form.ed{grid-template-columns:1fr}}
+#show{position:fixed;inset:0;background:#070707;color:#f1efe9;z-index:50;display:none}
+#show.on{display:block}
+.sl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:760px){.sl{grid-template-columns:1fr;grid-template-rows:55% 45%}}
+.sl .si{position:relative;background:#000}.sl .si img{width:100%;height:100%;object-fit:contain}
+.sl .st{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:auto}
+.sl h2{font-size:clamp(24px,2.6vw,38px)}.sl p{font-size:clamp(16px,1.5vw,20px);max-width:44ch;color:#d9d7d0}
+.sl .gel{position:static;align-self:flex-start}
+.snav{position:absolute;bottom:16px;right:16px;display:flex;gap:8px;z-index:3}
+.snav button{min-width:48px;min-height:48px;border-radius:8px;border:1px solid #444;background:#111c;color:#fff}
+.sctr{position:absolute;bottom:26px;left:20px;font-size:14px;color:#aaa;z-index:3}
+.tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--r1)}
+details.why{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 14px}
+details.why summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+.whyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:4px 0 14px}
+.whyg div{border-left:4px solid var(--c);padding:2px 10px}.whyg b{display:block}.whyg p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.why .fine{font-size:14px;color:var(--mute);margin:0 0 14px;max-width:80ch}
+#lab{display:none}#lab.on{display:block}
+.labhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.labhead{grid-template-columns:1fr}}
+.labhead p{margin:0 0 10px;max-width:62ch}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{padding:0 0 12px 14px;position:relative}.tl li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--r1)}
+.tl b{display:block;font-size:15px}.tl span{font-size:14px;color:var(--mute)}
+.galw{position:relative;margin-top:18px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:8px;scrollbar-width:none;scroll-behavior:smooth}.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;background:#000;border-radius:8px;overflow:hidden;position:relative}
+.dgal{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.dgal img{height:84px;width:auto;border-radius:4px;cursor:pointer;flex:0 0 auto;opacity:.85}.dgal img:hover{opacity:1}
+.gal img{width:100%;height:min(68vh,620px);object-fit:contain;display:block;background:#000}
+.galb{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:20px;cursor:pointer;z-index:2}
+.galb.p{left:10px}.galb.n{right:10px}
+.galc{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:12px;z-index:2}
+.dsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;background:#000}.dsl::-webkit-scrollbar{display:none}.dsl figure{flex:0 0 100%;scroll-snap-align:center;margin:0}.dimg .dsl img{width:100%;height:min(62vh,560px);object-fit:contain;background:#000}.dimg .galb{top:calc(50% - 22px)}.dimg .galc{left:12px;right:auto}.dgal img.on{opacity:1;outline:2px solid var(--c,#f60)}
+.gal figcaption{font-size:14px;color:#ddd;padding:8px 12px;background:#111}
+.owt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}.owt th,.owt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.owt th{color:var(--mute);font-weight:500}.owt td:first-child{font-weight:600}.owt tr.sub td{color:var(--mute)}.owt tr.sub td:first-child{font-weight:500}
+.xp{padding:22px;display:grid;gap:12px;max-width:560px}.xp h2{margin:0;font-size:20px}.xp p{margin:0;font-size:15px;color:var(--mute)}.xp input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.xp textarea{font:12px/1.4 monospace;height:120px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.xp .row{display:flex;gap:8px;flex-wrap:wrap}
+#addBtn,#pickBtn,#expBtn,[data-edit]{display:none!important}
+.lock{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}.lock form{display:grid;gap:12px;width:min(420px,100%)}.lock h1{font-size:22px;margin:0}.lock p{margin:0;color:var(--mute);font-size:15px}.lock input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}.lock .lm{min-height:1.4em;font-size:14px}.lock a{color:var(--mute);font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--hi);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="lock" id="lock"><form id="lf" autocomplete="off"><h1>예술·과학·기술 공연 레퍼런스</h1><p>강의용 레퍼런스 아카이브입니다. 비밀번호를 입력하세요.</p><input type="password" id="lpw" placeholder="비밀번호" autocomplete="current-password" autofocus><button class="btn pri" type="submit">열기</button><div class="lm" id="lm" aria-live="polite"></div><a href="index.html">← jisunarts.com</a></form></div>
+<header class="band"><div class="wrap">
+<nav class="tabs" aria-label="보기"><a href="#all" id="tabAll">전체 아카이브</a><a href="#lab" id="tabLab">무용X기술 창작랩</a></nav>
+<h1 id="h1">예술·과학·기술 공연 레퍼런스</h1>
+<p class="lede" id="lede" hidden></p>
+<section id="lab" aria-label="무용X기술 창작랩">
+<div class="labhead"><div>
+<p>국립현대무용단과 프로듀서 그룹 도트가 2021년부터 공동 기획한 창작·연구 플랫폼. 기술이 낯설던 시기에 시작해, '어떻게'보다 '왜'와 '무엇을 위해'를 물었다. 안무가와 기술 작가가 한쪽이 요구하고 다른 쪽이 해결하는 방식이 아니라, 서로의 언어를 배우며 공동의 질문을 만드는 데 시간을 썼다.</p>
+<p>2022년부터 3년간 주제는 '포스트 휴먼과 포스트 휴머니즘'. 인간을 주인공 자리에서 내려놓고 동식물·무생물·기계를 공동 주체로 놓는 실험이었고, 물리학자·기후학자·생물학자와의 만남이 질문을 바꿨다. 기술은 도구가 아니라 세계를 이해하는 틀.</p>
+<p style="color:var(--mute);font-size:15px">목표는 놀라운 기술의 구현이 아니라, 창작자의 질문이 시대와 마주하게 하는 것. 프로토타입들은 모두 '긴 여정의 시작점'에 서 있다.</p>
+</div><ol class="tl">
+<li><b>2021</b><span>창작랩 시작. 4주 과정 — 첫 2주 강의·워크숍(미생물에서 우주까지), 다음 2주 네 팀이 리서치·실험</span></li>
+<li><b>2022–</b><span>이듬해 프로토타입 개발 프로그램, 매년 두 팀 선정</span></li>
+<li><b>2022–2024</b><span>주제 '포스트 휴먼과 포스트 휴머니즘' · 과학자 협업</span></li>
+<li><b>2025.10.21–25</b><span>무용×기술 오픈위크 (서계동 옛 국립극단) · 2021–24 참여자 중 8팀이 프로토타입 발표</span></li>
+<li><b>2026.8</b><span>화천 텃밭 4일 워크숍</span></li>
+</ol></div>
+<div class="galw"><button class="galb p" id="galP" aria-label="이전 사진">‹</button><div class="gal" id="gal"></div><button class="galb n" id="galN" aria-label="다음 사진">›</button><span class="galc" id="galC"></span></div>
+<p style="font-size:13px;color:var(--mute);margin:6px 0 0">사진: 2025 무용×기술 오픈위크 프로그램북 · 강의자료 ©국립현대무용단</p>
+<h2 style="font-size:19px;margin:28px 0 10px">2025 무용×기술 오픈위크 프로그램</h2>
+<div style="overflow-x:auto"><table class="owt"><thead><tr><th>프로그램</th><th>참여진</th><th>형식</th><th>일시·장소</th></tr></thead><tbody>
+<tr><td>넌댄스 댄스 — 렉처 퍼포먼스</td><td>정지혜 × 강성룡 × 신승백 × 김용훈</td><td>렉처 퍼포먼스</td><td>10.21 화 · 소극장 판</td></tr>
+<tr><td>자리와 주름: 아키타입 — 혼합현실 퍼포먼스</td><td>송주원</td><td>MR 관객참여</td><td>10.21 화 · 스튜디오 하나</td></tr>
+<tr><td>기원</td><td>신교명</td><td>기계 퍼포먼스</td><td>10.22 수 · 소극장 판</td></tr>
+<tr><td>Hand–Made–Hand</td><td>이윤정 × IVAAIU City</td><td>전시 + 렉처 퍼포먼스</td><td>10.22 수 · 사무동 계단실 (전시 상시)</td></tr>
+<tr><td>Performance Test</td><td>박수영</td><td>렉처 퍼포먼스</td><td>10.23 목 · 소극장 판</td></tr>
+<tr><td>VR에서 춤을 보는 건 일단 재미없음</td><td>정세영</td><td>렉처</td><td>10.23 목 · 스튜디오 하나</td></tr>
+<tr><td>Ai-iA</td><td>황수현 × 김재리 (참여 강호정·김용빈·박유라·허성욱)</td><td>퍼포먼스 + 렉처</td><td>10.24 금 · 사무동 3층</td></tr>
+<tr><td>문문문 MOON NOOW MOON</td><td>정다슬 × 파프리 스튜디오, 이우경</td><td>MR 관객참여</td><td>10.24–25 · 소극장 판</td></tr>
+<tr class="sub"><td>워크숍: 한 잔의 물과 AI — 기술을 안무하기 / 기술이 안무하기 <a href="https://vimeo.com/1134507186/359d61f99b" target="_blank" rel="noopener">▶ 영상</a></td><td>네지 피진</td><td>워크숍 (창작자 대상)</td><td>10.24 금 · 스튜디오 하나</td></tr>
+<tr class="sub"><td>포럼: 무용(예술) × 기술 — 협업의 새로운 생태계 <a href="https://vimeo.com/1134509786/b4c5ebd45b" target="_blank" rel="noopener">▶ 영상</a></td><td>곽아람(국립현대무용단), 박지선, 아키코 타케시타(YCAM), 이안 렁(홍콩 공연예술아카데미) · 모더레이터 최석규(SPAF)</td><td>포럼</td><td>10.25 토 · 스튜디오 하나</td></tr>
+</tbody></table></div>
+<h2 style="font-size:19px;margin:26px 0 0">프로토타입과 관련 작업</h2>
+</section>
+<div class="filters">
+<input class="search" id="q" type="search" placeholder="작품, 작가, 내용 검색" aria-label="검색">
+<select class="f" id="fGenre" aria-label="장르"></select>
+<select class="f" id="fTech" aria-label="기술"></select>
+<select class="f" id="fRegion" aria-label="지역"></select>
+<select class="f" id="fLec" aria-label="강의"></select>
+<select class="f" id="fSrc" aria-label="출처"></select>
+<button class="tog" id="tEco" aria-pressed="false">기후·생태</button>
+<button class="tog" id="tVer" aria-pressed="false">확인 필요</button>
+<select class="f" id="sort" aria-label="정렬"><option value="year">연도순</option><option value="new">최근 추가순</option></select>
+<button class="tog" id="resetBtn" hidden style="border-color:var(--c-push,#c9503f);color:#c9503f">필터 초기화 ✕</button>
+</div>
+<div class="setbar">
+<select class="f" id="setSel" aria-label="강의 세트"><option value="">전체 보기</option></select>
+<button class="btn" id="pickBtn" aria-pressed="false">세트 만들기</button>
+<button class="btn pri" id="playBtn">발표 모드</button>
+<span class="count grow" id="count"></span>
+<button class="btn" id="expBtn">웹사이트로 내보내기</button>
+<button class="btn" id="addBtn">+ 작업 추가</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden></p>
+</div></header>
 
-<a class="ct-home" href="index.html" aria-label="박지선 홈">
-  <span class="logo-dot" aria-hidden="true"></span>
-</a>
+<dialog id="dv"></dialog>
+<dialog id="de"></dialog>
+<dialog id="dx"></dialog>
+<div id="show" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
 
-<main class="ref-main">
-  <h1>예술·과학·기술 공연 레퍼런스</h1>
-  <p>예술과 과학, 기술이 만나는 공연·설치·퍼포먼스 레퍼런스 모음입니다.
-     작품별 설명과 영상, 이미지, 공식 링크, 그리고 무용×기술 창작랩 아카이브를 담고 있습니다.</p>
-  <form id="ref-form" class="ref-form" autocomplete="off">
-    <label for="ref-pw" class="sr-only">비밀번호</label>
-    <input id="ref-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button type="submit">열기</button>
-  </form>
-  <a class="ref-go" id="ref-go" href="#" target="_blank" rel="noopener" hidden>레퍼런스 열기 ↗</a>
-  <div class="ref-msg" id="ref-msg" aria-live="polite"></div>
-  <div class="ref-meta">계속 업데이트됩니다</div>
-</main>
 <script>
-(()=>{
-  const $=id=>document.getElementById(id),dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-  let lock=null;
-  fetch("data/ref-lock.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{lock=j;if(!j)$("ref-msg").textContent="아직 잠금이 설정되지 않았어요."}).catch(()=>{});
-  $("ref-form").onsubmit=async e=>{
-    e.preventDefault();const pw=$("ref-pw").value;if(!lock||!pw)return;
+{
+const GC=["--r1","--r2","--r3","--r4"];const gC=w=>{const i=GENRES.findIndex(g=>g[0]===genreOf(w));return GC[(i<0?3:i)%4]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u!=="string"?"":u.startsWith("https://")?u:u.startsWith("/_blob/")?"ref/img/"+u.slice(7).replace(/[^0-9a-f]/g,"")+".jpg":"";
+const $=id=>document.getElementById(id);
+let works=[],sets=[],db=null,assets=null,picking=false,draft=new Set();
+let st={q:"",tech:"",region:"",lec:"",src:"",eco:false,ver:false,sort:"year",set:"",genre:""};
+const GENRES=[["무용",g=>g.includes("무용")],["렉처 퍼포먼스",g=>g.includes("렉처")],["연극",g=>g.includes("연극")||g.includes("청소년극")||g.includes("1인 관객")],["음악·사운드",g=>g.includes("음악")||g.includes("오페라")],["참여형·게임",g=>/참여형|게임|사회적 실험/.test(g)&&!g.startsWith("설치")],["설치·전시",g=>/설치|전시|넷아트/.test(g)],["퍼포먼스",g=>g.includes("퍼포먼스")],["리서치·자료",g=>/연구|리서치|참고자료|프로토타입|기타/.test(g)]];
+const genreOf=w=>{const g=String(w.genre||"");const m=GENRES.find(([,f])=>f(g));return m?m[0]:"기타"};
+const isLab=()=>location.hash==="#lab";
+const GAL=[["6f3f7e36124d897cb261a37ea0594d25","2026 〈전-미래〉 송송희 × 정의석 × 이우경"],["e0569cadf2d383c43b7a44f0c5a076e9","2026 〈전-미래〉 송송희 × 정의석 × 이우경"],["81273f1afb839dfee9079e62913de0cf","2026 〈전-미래〉 송송희 × 정의석 × 이우경"],["433c0c538daeb25450cac287faf2e7ab","2026 〈전-미래〉 송송희 × 정의석 × 이우경"],["bc12ab9c3c3cec3227d491573ac57678","2026 〈Cu-us〉 Cumulus"],["c9201c0e99788d7f302caa2904283b09","2026 〈Cu-us〉 Cumulus"],["9f43eea17a0c6b7a5985391e63916f65","2026 〈Cu-us〉 Cumulus"],["39ff61a5ed1c5fb5a8b1cd7386a9b381","2026 〈Cu-us〉 Cumulus"],["22aed6eaf361b0f1069af19a7ced5f9d","2026 〈Cu-us〉 Cumulus"],["eaee6ceb931d609452c3245a5c017d1b","2026 〈Cu-us〉 Cumulus"],["a2d6e18d466db737be3566e5486b26eb","2026 〈Cu-us〉 Cumulus"],["3b5dce1825335f6e3f4f50cb5cb43015","2026 〈Cu-us〉 Cumulus"],["989faef5ea81bd9a984258e1ef495160","2026 〈Cu-us〉 Cumulus"],["b88284bcf6e0aa0f761d654d32e64911","2026 〈Cu-us〉 Cumulus"],["2d0f588d4dbcee84700d9de72f6c460d","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["647b76970318896f7d0a0d99b3120fd5","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["454cfaf78fbfb3e816d0411d79087bb4","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["42cf72dfafa2e5878d23d2a92983f487","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["757c5b69c5df68d38bfbb3a34d28d55c","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["8ba8f8e24fea10bc98a6e3ee27f1ef25","2026 〈4/0〉 초록고래 × 이진형 × 송미선"],["fda5d129dfc7e864dfca9614f8b8f735","〈넌댄스 댄스〉 정지혜·강성룡·신승백·김용훈"],["d70e5b41c7e9d5aa512c2257b0ccc990","〈자리와 주름: 아키타입〉 송주원"],["87ccf2325dfb13cdbb9ace5d7303ce74","〈기원〉 신교명"],["b072f467487f0ad695850249b75f3b07","〈Hand–Made–Hand〉 이윤정 × IVAAIU City"],["e7498ddc37c8e89234ea853d11902f71","〈Hand–Made–Hand〉 로봇암 '모스'"],["d4c54e0fd5edd144021182fbebdba20c","〈Performance Test〉 박수영"],["0a2be0663e57f64bbc10fbe7d972ee88","〈Performance Test〉 박수영"],["a38568bcff135dd3f16c5d099c6e9312","〈Performance Test〉 Xbot"],["22f463a11c939d46bcc696880d54b775","〈VR에서 춤을 보는 건 일단 재미없음〉 정세영"],["a5b3867d8817719ce3a16d2e666252a3","〈Ai-iA〉 황수현 × 김재리"],["3dee01eb72f2461e725fc6b5dc720474","〈문문문〉 정다슬 × 파프리, 이우경"],["856d22d218f1a010ecf49b156b05d1c3","오픈위크 현장"],["f05cf9a669d2c8a7ac5753aa2ff8ae2f","오픈위크 현장"]];
+try{Object.assign(st,JSON.parse(localStorage.getItem("artref")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("artref",JSON.stringify(st))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)};
+const yr=w=>parseInt(String(w.year||"").slice(0,4))||9999;
+
+function opts(sel,label,vals,cur){sel.innerHTML=`<option value="">${label}: 전체</option>`+vals.map(v=>`<option${v===cur?" selected":""} value="${esc(v)}">${esc(v)}</option>`).join("")}
+function buildFilters(){
+  const uniq=f=>[...new Set(works.flatMap(f))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"ko"));
+  opts($("fGenre"),"장르",GENRES.map(g=>g[0]).filter(n=>works.some(w=>genreOf(w)===n)),st.genre);
+  opts($("fTech"),"기술",uniq(w=>w.tech||[]),st.tech);
+  opts($("fRegion"),"지역",uniq(w=>[w.region]),st.region);
+  opts($("fLec"),"강의",uniq(w=>w.lectures||[]),st.lec);
+  opts($("fSrc"),"출처",["Miro","강의자료","추가","Aesth:ethics"],st.src);
+  $("q").value=st.q;$("sort").value=st.sort;
+  $("tEco").setAttribute("aria-pressed",st.eco);$("tVer").setAttribute("aria-pressed",st.ver);
+}
+function list(){
+  const curSet=sets.find(s=>s.id===st.set);
+  let L=works.filter(w=>{
+    if(curSet) return (curSet.ids||[]).includes(w.id);
+    if(isLab()){if(!w.lab)return false;if(st.q){const h=[w.title,w.artist,w.summary,w.note].join(" ").toLowerCase();if(!h.includes(st.q.toLowerCase()))return false}return true}
+    if(st.genre&&genreOf(w)!==st.genre) return false;
+    if(st.tech&&!(w.tech||[]).includes(st.tech)) return false;
+    if(st.region&&w.region!==st.region) return false;
+    if(st.lec&&!(w.lectures||[]).includes(st.lec)) return false;
+    if(st.src&&!String(w.source||"").includes(st.src)) return false;
+    if(st.eco&&!w.eco) return false;
+    if(st.ver&&!w.verify) return false;
+    if(st.q){const h=[w.title,w.artist,w.summary,w.note,w.country,(w.tech||[]).join(" ")].join(" ").toLowerCase();if(!h.includes(st.q.toLowerCase()))return false}
+    return true});
+  if(curSet) L.sort((a,b)=>curSet.ids.indexOf(a.id)-curSet.ids.indexOf(b.id));
+  else if(st.sort==="year") L.sort((a,b)=>yr(a)-yr(b));
+  else if(st.sort==="new") L.sort((a,b)=>(b.added||0)-(a.added||0));
+  else L.sort((a,b)=>yr(a)-yr(b));
+  return L;
+}
+function spec(){
+  const lab=isLab();$("lab").classList.toggle("on",lab);document.querySelector(".filters").hidden=lab;
+  $("tabAll").toggleAttribute("aria-current",false);$("tabLab").toggleAttribute("aria-current",false);(lab?$("tabLab"):$("tabAll")).setAttribute("aria-current","page");
+  $("h1").textContent=lab?"무용X기술 창작랩 (2021–)":"예술·과학·기술 공연 레퍼런스";
+  if(lab&&!$("gal").childElementCount)$("gal").innerHTML=GAL.map(([b,c])=>`<figure><img src="ref/img/${b}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+  if(lab&&!$("galC").textContent)$("galC").textContent=`1 / ${GAL.length}`;
+}
+const media=(w,cls)=>{const u=safeUrl(w.img);return u?`<img src="${esc(u)}" alt="${esc(w.title)}" loading="lazy">`:`<div class="ph" style="--c:var(${gC(w)})"><b>${esc(w.title)}</b><small>${esc([w.artist,w.year].filter(Boolean).join(" · "))}</small></div>`};
+function render(){
+  spec();
+  const L=list();
+  $("grid").classList.toggle("picking",picking);
+  $("grid").innerHTML=L.map(w=>`<button class="card${draft.has(w.id)?" in":""}" data-id="${esc(w.id)}" style="--c:var(${gC(w)})">
+   <div class="thumb">${media(w)}<span class="gel">${esc(genreOf(w))}</span>${(w.videos||[]).length?`<span class="vid">영상 ${w.videos.length}</span>`:""}<span class="pick" aria-hidden="true">${draft.has(w.id)?"✓":""}</span></div>
+   <div class="cb"><h3>${esc(w.title)}</h3><div class="meta">${esc([w.artist,w.year,w.country].filter(Boolean).join(" · "))}</div>
+   <div class="tags">${(w.tech||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${w.eco?'<span class="tag eco">기후·생태</span>':""}${w.verify?'<span class="tag warn">확인 필요</span>':""}</div></div></button>`).join("");
+  const cs=sets.find(s=>s.id===st.set);
+  const fOn=!!(st.q||st.tech||st.region||st.lec||st.src||st.eco||st.ver||st.genre);$("resetBtn").hidden=!fOn||isLab();
+  $("count").textContent=picking?`세트에 담을 작업을 누르세요 — ${draft.size}개 선택`:(cs?`세트 '${cs.name}' · ${L.length}개`:`${L.length} / ${isLab()?works.filter(w=>w.lab).length:works.length}개`);
+  $("empty").hidden=L.length>0;
+  $("empty").textContent=works.length?"조건에 맞는 작업이 없어요.":"데이터를 불러오는 중이에요.";
+  $("setSel").innerHTML='<option value="">전체 보기</option>'+sets.map(s=>`<option value="${esc(s.id)}"${s.id===st.set?" selected":""}>${esc(s.name)} (${(s.ids||[]).length})</option>`).join("");
+  $("pickBtn").textContent=picking?"세트 저장":"세트 만들기";
+}
+function view(id){
+  const w=works.find(x=>x.id===id);if(!w)return;
+  const d=$("dv");
+  d.innerHTML=`<div class="dlg" style="--c:var(${gC(w)})"><div class="dimg" id="dimg">${slides(w).length>1?`<div class="dsl" id="dsl">${slides(w).map(b=>`<figure><img src="ref/img/${esc(b)}.jpg" alt="${esc(w.title)}" loading="lazy"></figure>`).join("")}</div><button class="galb p" data-dsl="-1" aria-label="이전 사진">‹</button><button class="galb n" data-dsl="1" aria-label="다음 사진">›</button><span class="galc" id="dslC">1 / ${slides(w).length}</span>`:media(w)}<button class="x" data-close aria-label="닫기">×</button></div>
+  <div class="dtx"><span class="gel" style="position:static;align-self:flex-start">${esc(genreOf(w))}</span><h2>${esc(w.title)}</h2>
+  <div class="meta">${esc([w.artist,w.year,w.country,w.genre].filter(Boolean).join(" · "))}</div>
+  <p style="margin:0">${esc(w.summary)}</p>
+  ${slides(w).length>1?`<div class="dgal">${slides(w).map((b,i)=>`<img src="ref/img/${esc(b)}.jpg" alt="" loading="lazy" data-gi="${i}"${i?"":` class="on"`}>`).join("")}</div>`:""}
+  ${w.note?`<div class="note">${esc(w.note)}</div>`:""}
+  ${(w.videos||[]).filter(safeUrl).length?`<div class="vlist">${w.videos.filter(safeUrl).map((v,i)=>`<a href="${esc(v)}" target="_blank" rel="noopener">▶ 영상 ${i+1}</a>`).join("")}</div>`:""}
+  ${(w.links||[]).filter(l=>safeUrl(l.u)).length?`<div class="links">${w.links.filter(l=>safeUrl(l.u)).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t||l.u)} ↗</a>`).join("")}</div>`:""}
+  <div class="tags">${(w.tech||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${(w.lectures||[]).map(t=>`<span class="tag">강의: ${esc(t)}</span>`).join("")}<span class="tag">출처: ${esc(w.source)}</span>${w.board?`<span class="tag">보드 분류: ${esc(w.board)}</span>`:""}${w.verify?'<span class="tag warn">확인 필요</span>':""}</div>
+  <div class="row"><button class="btn" data-edit="${esc(w.id)}">수정</button><button class="btn" data-play="${esc(w.id)}">이 작업만 크게 보기</button></div></div></div>`;
+  d.showModal();
+  const sl=$("dsl");if(sl)sl.addEventListener("scroll",()=>{const n=sl.children.length,i=Math.min(n-1,Math.round(sl.scrollLeft/sl.clientWidth));$("dslC").textContent=`${i+1} / ${n}`;d.querySelectorAll(".dgal img").forEach((im,k)=>im.classList.toggle("on",k===i))},{passive:true});
+}
+const slides=w=>{const b=(w.img||"").startsWith("/_blob/")?[w.img.slice(7)]:[];return [...new Set([...b,...(w.gal||[])])]};
+function dslGo(i){const sl=$("dsl");if(!sl)return;const n=sl.children.length;i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth})}
+function dslIdx(){const sl=$("dsl");return sl?Math.round(sl.scrollLeft/sl.clientWidth):0}
+const FIELDS=[["title","작품명","full"],["artist","작가·단체"],["year","연도"],["country","국가"],["region","지역",0,["한국","아시아","유럽","북미","글로벌"]],["genre","장르"],["tech","기술 태그 (쉼표로 구분)","full"],["summary","짧은 설명","full","ta"],["note","강의 메모","full","ta"],["videos","영상 링크 (줄마다 하나)","full","ta"],["links","리뷰·자료 링크 (줄마다 '제목 | 주소')","full","ta"],["lectures","강의 (쉼표로 구분)","full"]];
+function edit(id){
+  const w=works.find(x=>x.id===id)||{region:"",source:"직접 추가",lab:isLab()};
+  const val=k=>k==="tech"||k==="lectures"?(w[k]||[]).join(", "):k==="videos"?(w.videos||[]).join("\n"):k==="links"?(w.links||[]).map(l=>`${l.t} | ${l.u}`).join("\n"):(w[k]??"");
+  const d=$("de");
+  d.innerHTML=`<form class="ed" id="edf"><h2 class="full" style="font-size:24px">${id?"작업 수정":"작업 추가"}</h2>
+  ${FIELDS.map(([k,l,c,o])=>`<label class="${c==="full"?"full":""}">${l}${Array.isArray(o)?`<select name="${k}">${o.map(v=>`<option${v===w[k]?" selected":""}>${esc(v)}</option>`).join("")}</select>`:o==="ta"?`<textarea name="${k}" rows="3">${esc(val(k))}</textarea>`:`<input name="${k}" value="${esc(val(k))}"${k==="title"?" required":""}>`}</label>`).join("")}
+  <label><span><input type="checkbox" name="eco"${w.eco?" checked":""}> 기후·생태 관련</span></label><label><span><input type="checkbox" name="verify"${w.verify?" checked":""}> 확인 필요</span></label><label><span><input type="checkbox" name="lab"${w.lab?" checked":""}> 무용X기술 창작랩</span></label>
+  <label class="full">사진 (선택)<input type="file" name="file" accept="image/*"${assets?"":" disabled"}>${assets?"":'<span>이 보기에서는 사진을 올릴 수 없어요</span>'}</label>
+  <div class="row full"><button class="btn pri" type="submit">저장</button><button class="btn" type="button" data-close>취소</button>${id?`<span class="grow"></span><button class="btn" type="button" id="delw">삭제</button>`:""}</div></form>`;
+  d.showModal();
+  $("edf").onsubmit=async e=>{e.preventDefault();if(!db){toast("저장할 수 없는 보기예요");return}
+    const f=new FormData(e.target),o={...w};
+    for(const [k] of FIELDS){const v=String(f.get(k)||"").trim();
+      o[k]=k==="tech"||k==="lectures"?v.split(",").map(s=>s.trim()).filter(Boolean):k==="videos"?v.split("\n").map(s=>s.trim()).filter(s=>s.startsWith("https://")):k==="links"?v.split("\n").map(s=>{const [t,u]=s.includes("|")?s.split("|").map(x=>x.trim()):[s.trim(),s.trim()];return{t,u}}).filter(l=>l.u.startsWith("https://")):v}
+    o.eco=!!f.get("eco");o.verify=!!f.get("verify");o.lab=!!f.get("lab");
+    const file=f.get("file");
     try{
-      const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-      const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:dec(lock.salt),iterations:lock.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-      const url=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:dec(lock.iv)},key,dec(lock.ct)));
-      if(!/^https:\/\//.test(url))throw 0;
-      $("ref-go").href=url;$("ref-go").hidden=false;$("ref-form").hidden=true;$("ref-msg").textContent="";
-    }catch(_){ $("ref-msg").textContent="비밀번호가 맞지 않아요."; }
+      if(file&&file.size&&assets){const a=await assets.upload(file);o.img=a.url}
+      if(!o.id){o.id="w-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);o.added=Date.now()}
+      await db.doc("works/"+o.id).set(o);d.close();toast("저장했어요")}
+    catch(err){toast("저장하지 못했어요: "+(err.message||err))}};
+  const del=$("delw");if(del)del.onclick=async()=>{if(del.dataset.sure){try{await db.doc("works/"+id).delete();d.close();toast("삭제했어요")}catch(err){toast("삭제하지 못했어요")}}else{del.dataset.sure=1;del.textContent="한 번 더 누르면 삭제"}};
+}
+async function saveSet(){
+  if(!draft.size){picking=false;render();return}
+  const name=(window.__setName||"").trim();
+  const d=$("de");
+  d.innerHTML=`<form class="ed" id="sf"><h2 class="full" style="font-size:24px">세트 저장 — ${draft.size}개</h2><label class="full">세트 이름 (예: 2027 아트앤테크 1강)<input name="n" required></label><div class="row full"><button class="btn pri">저장</button><button class="btn" type="button" data-close>취소</button></div></form>`;
+  d.showModal();
+  $("sf").onsubmit=async e=>{e.preventDefault();const n=new FormData(e.target).get("n");const id="set-"+Date.now().toString(36);
+    try{await db.doc("sets/"+id).set({id,name:String(n),ids:[...draft],created:Date.now()});st.set=id;save();picking=false;draft.clear();d.close();toast("세트를 저장했어요")}catch(err){toast("저장하지 못했어요")}};
+}
+let deck=[],di=0;
+function slide(){
+  const w=deck[di];if(!w)return;const u=safeUrl(w.img);
+  $("show").innerHTML=`<div class="sl"><div class="si">${u?`<img src="${esc(u)}" alt="">`:`<div class="ph" style="--c:var(${gC(w)});font-size:clamp(24px,3vw,44px);padding:40px 40px 80px"><b>${esc(w.title)}</b><small style="font-size:16px">${esc(w.artist||"")}</small></div>`}</div>
+  <div class="st"><span class="gel" style="--c:var(${gC(w)})">${esc(genreOf(w))}</span><h2>${esc(w.title)}</h2><div style="color:#aaa">${esc([w.artist,w.year,w.country].filter(Boolean).join(" · "))}</div><p>${esc(w.summary)}</p>
+  ${(w.videos||[]).filter(safeUrl).length?`<div class="vlist">${w.videos.filter(safeUrl).map((v,i)=>`<a href="${esc(v)}" target="_blank" rel="noopener" style="background:#f1efe9;color:#111">▶ 영상 ${i+1}</a>`).join("")}</div>`:""}</div></div>
+  <div class="sctr">${di+1} / ${deck.length}</div>
+  <div class="snav"><button data-s="-1" aria-label="이전">←</button><button data-s="1" aria-label="다음">→</button><button data-s="x" aria-label="닫기">×</button></div>`;
+}
+function play(L,i=0){deck=L;di=i;if(!deck.length){toast("보여줄 작업이 없어요");return}$("show").classList.add("on");slide();try{$("show").requestFullscreen?.().catch(()=>{})}catch(e){}}
+function stop(){$("show").classList.remove("on");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+
+$("q").oninput=e=>{st.q=e.target.value;save();render()};
+window.addEventListener("hashchange",()=>{st.set="";render();window.scrollTo(0,0)});
+for(const [id,k] of [["fGenre","genre"],["fTech","tech"],["fRegion","region"],["fLec","lec"],["fSrc","src"],["sort","sort"]])$(id).onchange=e=>{st[k]=e.target.value;st.set="";save();render()};
+$("tEco").onclick=()=>{st.eco=!st.eco;save();buildFilters();render()};
+$("tVer").onclick=()=>{st.ver=!st.ver;save();buildFilters();render()};
+$("setSel").onchange=e=>{st.set=e.target.value;save();render()};
+$("pickBtn").onclick=()=>{if(picking)saveSet();else{if(!db){toast("이 보기에서는 세트를 저장할 수 없어요");return}picking=true;draft.clear();render()}};
+$("playBtn").onclick=()=>play(list());
+const galStep=d=>{const g=$("gal");g.scrollBy({left:d*g.clientWidth,behavior:"smooth"})};
+$("galP").onclick=()=>galStep(-1);$("galN").onclick=()=>galStep(1);
+$("gal").addEventListener("scroll",()=>{const g=$("gal");$("galC").textContent=`${Math.round(g.scrollLeft/(g.clientWidth+10))+1} / ${GAL.length}`},{passive:true});
+$("resetBtn").onclick=()=>{Object.assign(st,{q:"",tech:"",region:"",lec:"",src:"",eco:false,ver:false,genre:"",set:""});save();buildFilters();render()};
+$("addBtn").onclick=()=>edit(null);
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function gz(str){const cs=new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"));return new Uint8Array(await new Response(cs).arrayBuffer())}
+$("expBtn").onclick=()=>{
+  if(!db){toast("이 보기에서는 내보낼 수 없어요");return}
+  const d=$("dx");
+  d.innerHTML=`<form class="xp" id="xf"><h2>웹사이트로 내보내기</h2>
+  <p>지금 레퍼런스 전체(${works.length}개 작업, 세트 ${sets.length}개)를 웹사이트 비밀번호로 암호화합니다. 비밀번호는 이 화면 안에서만 쓰이고 어디에도 저장되지 않아요.</p>
+  <input type="password" id="xp1" placeholder="웹사이트 비밀번호" autocomplete="new-password" required>
+  <input type="password" id="xp2" placeholder="비밀번호 한 번 더" autocomplete="new-password" required>
+  <div class="row"><button class="btn pri" type="submit">암호화하기</button><button class="btn" type="button" data-xclose>닫기</button></div>
+  <p id="xmsg" aria-live="polite"></p>
+  <div id="xres" hidden><div class="row" style="margin-bottom:8px"><button class="btn pri" type="button" id="xcopy">복사하기</button></div><textarea id="xout" readonly></textarea>
+  <p>복사한 다음, 웹사이트 폴더의 <b>tools/ref-import.html</b>을 브라우저로 열어 붙여넣으면 <b>ref-data.json</b> 파일이 만들어집니다.</p></div></form>`;
+  d.showModal();
+  d.querySelector("[data-xclose]").onclick=()=>d.close();
+  $("xf").onsubmit=async e=>{e.preventDefault();
+    const p1=$("xp1").value,p2=$("xp2").value;
+    if(p1!==p2){$("xmsg").textContent="두 비밀번호가 달라요.";return}
+    $("xmsg").textContent="암호화하는 중…";
+    try{
+      const enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=250000;
+      const base=await crypto.subtle.importKey("raw",enc.encode(p1),"PBKDF2",false,["deriveKey"]);
+      const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+      const plain=await gz(JSON.stringify({works,sets,exported:Date.now()}));
+      const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain));
+      const out=JSON.stringify({v:2,gz:1,iter,salt:b64(salt),iv:b64(iv),ct:b64(ct),n:works.length,exported:new Date().toISOString()});
+      $("xp1").value=$("xp2").value="";
+      $("xout").value=out;$("xres").hidden=false;$("xmsg").textContent=`완료 — ${Math.round(out.length/1024)}KB. 아래 '복사하기'를 누르세요.`;
+      $("xcopy").onclick=async()=>{try{await navigator.clipboard.writeText(out);$("xmsg").textContent="복사했어요. 이제 tools/ref-import.html 에 붙여넣으세요."}catch(_){const t=$("xout");t.focus();t.select();$("xmsg").textContent="자동 복사가 막혔어요. 상자 안이 선택됐으니 Cmd+C(Ctrl+C)로 복사하세요."}};
+    }catch(err){$("xmsg").textContent="암호화하지 못했어요: "+(err&&err.message||err)}
   };
-})();
+};
+
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const id=c.dataset.id;
+  if(picking){draft.has(id)?draft.delete(id):draft.add(id);render()}else view(id)};
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-close]")){e.target.closest("dialog").close();return}
+  const ds=e.target.closest("[data-dsl]");if(ds){dslGo(dslIdx()+ +ds.dataset.dsl);return}
+  const gi=e.target.closest("[data-gi]");if(gi){dslGo(+gi.dataset.gi);return}
+  const ed=e.target.closest("[data-edit]");if(ed){$("dv").close();edit(ed.dataset.edit);return}
+  const pl=e.target.closest("[data-play]");if(pl){$("dv").close();const L=list();const i=L.findIndex(w=>w.id===pl.dataset.play);play(i<0?[works.find(w=>w.id===pl.dataset.play)]:L,Math.max(i,0));return}
+  const s=e.target.closest("[data-s]");if(s){if(s.dataset.s==="x")stop();else{di=(di+ +s.dataset.s+deck.length)%deck.length;slide()}}});
+for(const d of [$("dv"),$("de"),$("dx")])d.addEventListener("click",e=>{if(e.target===d)d.close()});
+document.addEventListener("keydown",e=>{if($("dv").open&&$("dsl")&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dslGo(dslIdx()+(e.key==="ArrowRight"?1:-1))}});
+document.addEventListener("keydown",e=>{if(!$("show").classList.contains("on"))return;
+  if(e.key==="ArrowRight"||e.key===" "){di=(di+1)%deck.length;slide();e.preventDefault()}
+  else if(e.key==="ArrowLeft"){di=(di-1+deck.length)%deck.length;slide()}
+  else if(e.key==="Escape")stop()});
+
+buildFilters();render();
+
+const unb=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+let pack=null;
+const packP=fetch("data/ref-data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>pack=j).catch(()=>null);
+async function unlock(pw){
+  await packP;if(!pack)throw new Error("nodata");
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb(pack.salt),iterations:pack.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  let buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(pack.iv)},key,unb(pack.ct));
+  if(pack.gz)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const d=JSON.parse(new TextDecoder().decode(buf));
+  works=d.works||[];sets=(d.sets||[]).sort((a,b)=>(b.created||0)-(a.created||0));if(st.set&&!sets.find(x=>x.id===st.set))st.set="";
+  buildFilters();render();$("lock").remove();
+}
+$("lf").onsubmit=async e=>{e.preventDefault();const pw=$("lpw").value;if(!pw)return;$("lm").textContent="여는 중…";
+  try{await unlock(pw);try{sessionStorage.setItem("refpw",pw)}catch(_){}}
+  catch(err){$("lm").textContent=err&&err.message==="nodata"?"데이터 파일을 찾지 못했어요.":"비밀번호가 맞지 않아요.";}};
+try{const pw=sessionStorage.getItem("refpw");if(pw)unlock(pw).catch(()=>{try{sessionStorage.removeItem("refpw")}catch(_){}})}catch(_){}
+
+}
 </script>
-</body>
-</html>
+</body></html>
